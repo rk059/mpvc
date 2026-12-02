@@ -241,5 +241,31 @@ function public_date(string $date): string
     return $timestamp ? date('F j, Y', $timestamp) : $date;
 }
 
+/**
+ * Intrinsic width/height for a site-relative image, as a ready-to-print
+ * attribute string. Lets templates reserve layout space so a late-loading
+ * image cannot shift the page (CLS). Returns '' when the size is unknown.
+ */
+function image_size_attributes(string $relativePath): string
+{
+    static $cache = [];
+    if ($relativePath === '') {
+        return '';
+    }
+    if (!array_key_exists($relativePath, $cache)) {
+        $cache[$relativePath] = '';
+        $clean = ltrim(parse_url($relativePath, PHP_URL_PATH) ?? '', '/');
+        $absolute = __DIR__ . '/' . $clean;
+        // Keep the lookup inside the document root and off the network.
+        if ($clean !== '' && strpos($clean, '..') === false && is_file($absolute)) {
+            $size = @getimagesize($absolute);
+            if (is_array($size) && $size[0] > 0 && $size[1] > 0) {
+                $cache[$relativePath] = ' width="' . (int)$size[0] . '" height="' . (int)$size[1] . '"';
+            }
+        }
+    }
+    return $cache[$relativePath];
+}
+
 session_start();
 ensure_content_storage();

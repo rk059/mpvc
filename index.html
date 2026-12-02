@@ -25,17 +25,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" /></noscript>
+    <link rel="stylesheet" href="styles.css?v=4" />
+    <script>document.documentElement.classList.add("js");</script>
     <script defer src="script.js?v=6"></script>
   </head>
   <body>
@@ -54,23 +48,14 @@
             <span></span>
           </button>
 
-          <nav class="site-nav" aria-label="Main navigation">
-            <a class="active" href="#home">Home</a>
-            <a href="about.html">About</a>
-            <a href="products.html#upvc">uPVC Doors &amp; Windows</a>
-            <a href="products.html#aluminium">Aluminium Doors &amp; Windows</a>
-            <a href="gallery.html">Gallery</a>
-            <a href="blog.php">Blog</a>
-            <a href="contact.html">Contact</a>
-            <a class="nav-cta" href="tel:+919253131031" aria-label="Call Smart uPVC Bhuna"><i class="fa-solid fa-phone"></i></a>
-          </nav>
+          <nav class="site-nav" aria-label="Main navigation"><a class="active" href="#home">Home</a><a href="about.html">About</a><a href="products.html#upvc">uPVC Doors &amp; Windows</a><a href="products.html#aluminium">Aluminium Doors &amp; Windows</a><a href="service-areas.html">Service areas</a><a href="gallery.html">Gallery</a><a href="blog.php">Blog</a><a href="contact.html">Contact</a><a class="nav-cta" href="tel:+919253131031" aria-label="Call Smart uPVC Bhuna"><i class="fa-solid fa-phone"></i></a></nav>
         </div>
       </header>
 
       <main>
         <section id="home" class="hero">
           <div class="hero-bg">
-            <img src="images/banner.jpeg" alt="Premium uPVC and aluminium sliding doors and windows showcase" width="896" height="1200" fetchpriority="high" />
+            <picture><source type="image/webp" srcset="images/opt/banner-480.webp 480w, images/opt/banner-768.webp 768w, images/opt/banner-896.webp 896w" sizes="100vw" /><img src="images/banner.jpeg" alt="Premium uPVC and aluminium sliding doors and windows showcase" width="896" height="1200" fetchpriority="high" /></picture>
           </div>
           <div class="hero-overlay"></div>
           <div class="container hero-inner reveal-on-scroll">

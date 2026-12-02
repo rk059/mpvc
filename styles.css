@@ -1433,15 +1433,90 @@ body.modal-open { overflow: hidden; }
   right: 24px;
 }
 
+/* Location-page local context block: keeps the line length readable now that
+   each town page carries a few paragraphs of its own prose. */
+.local-brief {
+  max-width: 760px;
+}
+
+.local-brief p {
+  margin: 0 0 16px;
+  color: var(--slate-700);
+}
+
+.nearby-note {
+  margin: 26px 0 0;
+  color: var(--slate-700);
+}
+
+/* Four neighbouring towns sit on one row rather than wrapping 3 + 1. */
+.nearby-section .principle-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 900px) {
+  .nearby-section .principle-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.nearby-note a {
+  color: var(--brand-blue-700);
+  font-weight: 700;
+}
+
+/* Hero and story images are wrapped in <picture> for WebP delivery. Keeping
+   the wrapper box-less means existing `.hero-bg img` style rules and the
+   surrounding flex/grid layouts behave exactly as they did before. */
+picture {
+  display: contents;
+}
+
+/* Font Awesome is loaded off the critical path, so reserve the inline slot an
+   icon will occupy. Without this the glyph arriving late nudges adjacent text. */
+.fa-solid,
+.fa-brands,
+.fa-regular {
+  display: inline-block;
+  min-width: 1em;
+  line-height: 1;
+}
+
+/* Reveal-on-scroll is opt-in: the hiding rule only applies once the inline
+   head script has confirmed scripting is available (html.js). With JS off or
+   blocked, content renders visible instead of being stranded at opacity 0. */
 .reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(28px);
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
-.reveal-on-scroll.is-visible {
+.js .reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.js .reveal-on-scroll.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Never hide first-viewport content: it holds the LCP candidate and must paint
+   without waiting for script.js to run the IntersectionObserver. */
+.js .hero .reveal-on-scroll,
+.js .page-hero .reveal-on-scroll,
+.js .hero.reveal-on-scroll,
+.js .page-hero.reveal-on-scroll {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll,
+  .js .reveal-on-scroll,
+  .js .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 @keyframes float {
@@ -1451,6 +1526,18 @@ body.modal-open { overflow: hidden; }
   }
   50% {
     transform: translateY(-10px);
+  }
+}
+
+/* The main nav now carries a Service areas link on every page. Tighten the
+   spacing just above the mobile breakpoint so eight items still fit on one row. */
+@media (min-width: 981px) and (max-width: 1220px) {
+  .site-nav {
+    gap: 15px;
+  }
+
+  .site-nav a {
+    font-size: 0.84rem;
   }
 }
 
